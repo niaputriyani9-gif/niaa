@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makalah Kewirausahaan Digital - Shopee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #EE4D2D 0%, #FF6433 100%);
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .paper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 80px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 100vh;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 100px 0;
+            border-bottom: 3px solid #EE4D2D;
+            margin-bottom: 60px;
+        }
+        
+        .cover h1 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .cover .logo {
+            font-size: 4em;
+            margin: 30px 0;
+            background: linear-gradient(135deg, #EE4D2D, #FF6433);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cover h2 {
+            font-size: 2.5em;
+            color: #EE4D2D;
+            margin: 30px 0;
+        }
+        
+        .cover .divider {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, #EE4D2D, #FF6433);
+            margin: 40px auto;
+        }
+        
+        .cover p {
+            font-size: 1.1em;
+            margin: 20px 0;
+            color: #555;
+        }
+        
+        .content {
+            text-align: justify;
+        }
+        
+        h2 {
+            color: #EE4D2D;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #EE4D2D;
+        }
+        
+        h3 {
+            color: #FF6433;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #333;
+            text-indent: 50px;
+        }
+        
+        .no-indent {
+            text-indent: 0;
+        }
+        
+        ul, ol {
+            margin: 20px 0;
+            padding-left: 60px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .visual-box {
+            background: linear-gradient(135deg, #FFF5F3 0%, #FFE5E0 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #EE4D2D;
+        }
+        
+        .visual-box h4 {
+            color: #EE4D2D;
+            font-style: normal;
+            margin-top: 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #EE4D2D, #FF6433);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(238, 77, 45, 0.3);
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .label {
+            font-size: 0.9em;
+        }
+        
+        .flow-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .flow-step {
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .flow-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5em;
+            color: #EE4D2D;
+            font-weight: bold;
+        }
+        
+        .flow-step:last-child::after {
+            content: '';
+        }
+        
+        .flow-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #EE4D2D, #FF6433);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.8em;
+            color: white;
+            box-shadow: 0 5px 15px rgba(238, 77, 45, 0.4);
+        }
+        
+        .flow-step p {
+            font-size: 0.9em;
+            margin: 5px 0;
+            text-indent: 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .team-card {
+            background: linear-gradient(135deg, #FFF5F3 0%, #FFE5E0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #EE4D2D;
+        }
+        
+        .team-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .team-card .count {
+            font-size: 2em;
+            font-weight: bold;
+            color: #EE4D2D;
+            margin: 10px 0;
+        }
+        
+        .team-card .role {
+            font-size: 0.95em;
+            color: #555;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #EE4D2D 0%, #FF6433 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(238, 77, 45, 0.3);
+        }
+        
+        .highlight-box h3, .highlight-box h4 {
+            color: white;
+            margin-top: 0;
+            font-style: normal;
+        }
+        
+        .highlight-box p {
+            text-indent: 0;
+        }
+        
+        .highlight-box ul {
+            padding-left: 40px;
+        }
+        
+        .highlight-box li {
+            color: white;
+        }
+        
+        .page-break {
+            page-break-before: always;
+            margin-top: 60px;
+            padding-top: 40px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table th {
+            background: linear-gradient(135deg, #EE4D2D, #FF6433);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #FFF5F3 0%, #FFE5E0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #EE4D2D;
+        }
+        
+        .feature-card h5 {
+            color: #EE4D2D;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 1.5em;
+        }
+        
+        .comparison-table {
+            background: white;
+            border: 2px solid #EE4D2D;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .paper {
+                box-shadow: none;
+                padding: 40px;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .paper {
+                padding: 30px 20px;
+            }
+            
+            .stats-grid, .team-grid, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-step::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="paper">
+        <!-- COVER -->
+        <div class="cover">
+            <h1>MAKALAH<br>KEWIRAUSAHAAN DIGITAL</h1>
+            <div class="divider"></div>
+            <div class="logo">🛍️</div>
+            <h2>SHOPEE</h2>
+            <p style="text-indent: 0; font-size: 1.2em; margin-top: 20px;">
+                Platform E-Commerce Terbesar<br>
+                di Asia Tenggara
+            </p>
+            <div class="divider"></div>
+            <p style="text-indent: 0; margin-top: 60px;">
+                <strong>Disusun Oleh:</strong><br>
+                [Nama Mahasiswa]<br>
+                [NIM]<br><br>
+                <strong>Mata Kuliah:</strong><br>
+                Kewirausahaan Digital<br><br>
+                <strong>Dosen Pengampu:</strong><br>
+                [Nama Dosen]<br><br>
+                <strong>Program Studi:</strong><br>
+                [Nama Program Studi]<br><br>
+                <strong>Tahun Akademik</strong><br>
+                2024/2025
+            </p>
+        </div>
+        
+        <!-- CONTENT -->
+        <div class="content">
+            <h2>KATA PENGANTAR</h2>
+            <p>Puji syukur kepada Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya sehingga penulis dapat menyelesaikan makalah kewirausahaan digital dengan judul "Shopee: Platform E-Commerce Terbesar di Asia Tenggara".</p>
+            
+            <p>E-commerce telah menjadi salah satu sektor yang paling transformatif dalam ekonomi digital Indonesia. Shopee, sebagai salah satu platform e-commerce terbesar, telah mengubah cara masyarakat berbelanja dan berbisnis. Dengan jutaan pengguna aktif dan transaksi miliaran dollar setiap tahunnya, Shopee menjadi studi kasus yang sangat relevan untuk memahami dinamika bisnis digital modern.</p>
+            
+            <p>Makalah ini disusun untuk memenuhi tugas mata kuliah Kewirausahaan Digital. Dalam makalah ini, penulis menganalisis secara komprehensif bagaimana Shopee menjalankan bisnisnya, mulai dari strategi pemasaran digital yang inovatif, sistem manajemen operasional yang efisien, proses pengolahan pesanan yang seamless, hingga strategi rekrutmen seller dan karyawan yang efektif.</p>
+            
+            <p>Penulis menyadari bahwa makalah ini masih memiliki banyak kekurangan. Oleh karena itu, kritik dan saran yang membangun dari semua pihak sangat diharapkan demi penyempurnaan penulisan di masa mendatang. Semoga makalah ini dapat memberikan manfaat dan menambah wawasan tentang kewirausahaan digital, khususnya di industri e-commerce.</p>
+            
+            <p class="no-indent" style="margin-top: 40px; text-align: right;">
+                Kendari, November 2024<br><br><br>
+                Penulis
+            </p>
+            
+            <div class="page-break"></div>
+            
+            <h2>DAFTAR ISI</h2>
+            <div style="text-indent: 0; line-height: 2.5;">
+                <p class="no-indent">KATA PENGANTAR</p>
+                <p class="no-indent">DAFTAR ISI</p>
+                <p class="no-indent"><strong>BAB I PENDAHULUAN</strong></p>
+                <p class="no-indent" style="padding-left: 30px;">1.1 Latar Belakang</p>
+                <p class="no-indent" style="padding-left: 30px;">1.2 Rumusan Masalah</p>
+                <p class="no-indent" style="padding-left: 30px;">1.3 Tujuan Penulisan</p>
+                <p class="no-indent" style="padding-left: 30px;">1.4 Manfaat Penulisan</p>
+                <p class="no-indent"><strong>BAB II PEMBAHASAN</strong></p>
+                <p class="no-indent" style="padding-left: 30px;">2.1 Gambaran Umum Bisnis Digital Shopee</p>
+                <p class="no-indent" style="padding-left: 30px;">2.2 Strategi Pemasaran Digital</p>
+                <p class="no-indent" style="padding-left: 30px;">2.3 Manajemen Bisnis</p>
+                <p class="no-indent" style="padding-left: 30px;">2.4 Proses Pengolahan Pesanan</p>
+                <p class="no-indent" style="padding-left: 30px;">2.5 Rekrutmen Seller dan Karyawan</p>
+                <p class="no-indent"><strong>BAB III PENUTUP</strong></p>
+                <p class="no-indent" style="padding-left: 30px;">3.1 Kesimpulan</p>
+                <p class="no-indent" style="padding-left: 30px;">3.2 Saran</p>
+                <p class="no-indent">DAFTAR PUSTAKA</p>
+            </div>
+            
+            <div class="page-break"></div>
+            
+            <h2>BAB I<br>PENDAHULUAN</h2>
+            
+            <h3>1.1 Latar Belakang</h3>
+            <p>Pertumbuhan ekonomi digital di Indonesia mengalami akselerasi luar biasa dalam dekade terakhir. Salah satu sektor yang paling menonjol adalah industri e-commerce yang tumbuh rata-rata 30-40% per tahun. Transformasi digital ini mengubah perilaku konsumen dari berbelanja secara offline ke online, menciptakan peluang bisnis yang sangat besar bagi platform marketplace.</p>
+            
+            <p>Shopee, yang diluncurkan di Indonesia pada tahun 2015, kini telah menjadi salah satu platform e-commerce terbesar di Asia Tenggara. Menurut data, Shopee menguasai lebih dari 30% market share e-commerce di Indonesia dengan jumlah kunjungan website dan aplikasi yang mencapai ratusan juta setiap bulannya. Kesuksesan ini tidak terlepas dari strategi bisnis yang agresif, inovasi produk yang berkelanjutan, dan pemahaman mendalam tentang pasar lokal.</p>
+            
+            <p>Shopee tidak hanya menjadi platform jual-beli, tetapi telah berkembang menjadi ekosistem bisnis yang lengkap. Platform ini menggabungkan marketplace C2C dan B2C, payment gateway (ShopeePay), logistics (Shopee Express), hingga entertainment (Shopee Live, Shopee Games). Integrasi vertikal ini memberikan value proposition yang kuat bagi konsumen dan seller.</p>
+            
+            <p>Yang membuat Shopee unik adalah pendekatan mobile-first dan social commerce yang sangat kuat. Fitur-fitur seperti Shopee Live untuk live streaming, Shopee Games untuk gamification, dan berbagai program promosi yang menarik membuat pengalaman berbelanja tidak hanya transaksional tetapi juga entertaining. Model bisnis ini terbukti sangat efektif dalam meningkatkan engagement dan loyalty pengguna.</p>
+            
+            <h3>1.2 Rumusan Masalah</h3>
+            <p class="no-indent">Berdasarkan latar belakang tersebut, rumusan masalah dalam makalah ini adalah:</p>
+            <ol>
+                <li>Bagaimana konsep dan model bisnis digital Shopee sebagai platform e-commerce?</li>
+                <li>Bagaimana strategi pemasaran digital yang membuat Shopee menjadi market leader di Indonesia?</li>
+                <li>Bagaimana sistem manajemen bisnis yang mendukung operasional Shopee dengan jutaan transaksi harian?</li>
+                <li>Bagaimana proses pengolahan pesanan dari seller hingga sampai ke pembeli?</li>
+                <li>Bagaimana strategi rekrutmen dan pengelolaan seller serta karyawan di Shopee?</li>
+            </ol>
+            
+            <h3>1.3 Tujuan Penulisan</h3>
+            <p class="no-indent">Tujuan dari penyusunan makalah ini adalah:</p>
+            <ol>
+                <li>Menjelaskan konsep dan model bisnis platform marketplace Shopee</li>
+                <li>Menguraikan strategi pemasaran digital yang inovatif dan efektif</li>
+                <li>Mendeskripsikan sistem manajemen bisnis yang scalable dan efficient</li>
+                <li>Memaparkan alur proses pengolahan pesanan yang seamless</li>
+                <li>Menjelaskan strategi rekrutmen seller dan pengembangan ekosistem Shopee</li>
+            </ol>
+            
+            <h3>1.4 Manfaat Penulisan</h3>
+            <p class="no-indent">Manfaat yang diharapkan dari makalah ini adalah:</p>
+            <ol>
+                <li><strong>Manfaat Teoretis:</strong> Memberikan pemahaman mendalam tentang model bisnis marketplace, social commerce, dan strategi growth hacking dalam konteks e-commerce</li>
+                <li><strong>Manfaat Praktis:</strong> Menjadi referensi bagi entrepreneur yang ingin membangun bisnis e-commerce atau seller yang ingin sukses di marketplace</li>
+                <li><strong>Manfaat Akademis:</strong> Menambah literatur studi kasus bisnis digital yang sukses dan dapat menjadi bahan penelitian lanjutan tentang e-commerce strategy</li>
+                <li><strong>Manfaat Sosial:</strong> Memberikan pemahaman tentang bagaimana platform digital dapat memberdayakan UMKM dan menciptakan peluang ekonomi baru</li>
+            </ol>
+            
+            <div class="page-break"></div>
+            
+            <h2>BAB II<br>PEMBAHASAN</h2>
+            
+            <h3>2.1 Gambaran Umum Bisnis Digital Shopee</h3>
+            
+            <h4>2.1.1 Sejarah dan Profil Perusahaan</h4>
+            <p>Shopee didirikan pada tahun 2015 oleh Chris Feng di Singapura sebagai bagian dari Sea Group (sebelumnya dikenal sebagai Garena). Sea Group adalah perusahaan teknologi yang juga memiliki Sea Money (fintech) dan Garena (gaming). Shopee pertama kali diluncurkan di Singapura dan dengan cepat berekspansi ke negara-negara Asia Tenggara lainnya termasuk Indonesia, Malaysia, Thailand, Vietnam, Filipina, dan Taiwan.</p>
+            
+            <p>Di Indonesia, Shopee diluncurkan pada tahun 2015 dan mengalami pertumbuhan eksponensial. Dalam waktu kurang dari 10 tahun, Shopee berhasil menjadi salah satu platform e-commerce terbesar berdasarkan jumlah kunjungan, transaksi, dan gross merchandise value (GMV). Kantor pusat Shopee Indonesia berlokasi di Jakarta dengan berbagai kantor regional dan warehouse di seluruh Indonesia.</p>
+            
+            <h4>2.1.2 Visi dan Misi</h4>
+            <p class="no-indent"><strong>Visi:</strong></p>
+            <p>Menjadi platform e-commerce pilihan utama di Asia Tenggara yang menghubungkan seller dan buyer melalui teknologi yang inovatif dan pengalaman berbelanja yang menyenangkan.</p>
+            
+            <p class="no-indent"><strong>Misi:</strong></p>
+            <ul>
+                <li>Memberikan pengalaman berbelanja online yang mudah, aman, dan menghibur</li>
+                <li>Memberdayakan seller, terutama UMKM, untuk berkembang melalui akses ke pasar digital</li>
+                <li>Menyediakan infrastruktur teknologi dan logistik yang reliable</li>
+                <li>Terus berinovasi dalam produk dan layanan untuk memenuhi kebutuhan pengguna</li>
+                <li>Berkontribusi pada pertumbuhan ekonomi digital di Indonesia</li>
+            </ul>
+            
+            <h4>2.1.3 Model Bisnis</h4>
+            <p>Shopee menerapkan model bisnis marketplace platform dengan multiple revenue streams:</p>
+            
+            <ul>
+                <li><strong>Commission Fee:</strong> Shopee mengambil komisi dari setiap transaksi yang terjadi di platform, berkisar antara 2-5% tergantung kategori produk dan status seller</li>
+                <li><strong>Advertising Revenue:</strong> Seller dapat membayar untuk iklan produk seperti Shopee Ads, banner placement, dan featured listing. Ini menjadi revenue stream yang sangat besar</li>
+                <li><strong>Logistics Service Fee:</strong> Revenue dari layanan Shopee Express dan integrasi dengan ekspedisi lain</li>
+                <li><strong>Payment Gateway Fee:</strong> Transaction fee dari penggunaan ShopeePay dan payment processing</li>
+                <li><strong>Subscription Services:</strong> Program seperti Shopee Premium untuk seller yang ingin benefit ekstra</li>
+                <li><strong>Financial Services:</strong> Shopee PayLater (paylater service), lending untuk seller, dan insurance products</li>
+            </ul>
+            
+            <div class="visual-box">
+                <h4>📊 Statistik Shopee Indonesia (2024)</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">140M+</div>
+                        <div class="label">Total Unduhan App</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">8M+</div>
+                        <div class="label">Seller Aktif</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">300M+</div>
+                        <div class="label">Kunjungan/Bulan</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h4>2.1.4 Ekosistem Bisnis Shopee</h4>
+            <p>Shopee telah membangun ekosistem yang terintegrasi dan comprehensive:</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h5><span class="feature-icon">🛒</span>Marketplace</h5>
+                    <p style="text-indent: 0; font-size: 0.95em;">Platform jual-beli dengan jutaan produk dari berbagai kategori. Support untuk C2C dan B2C transactions.</p>
+                </div>
+                <div class="feature-card">
+                    <h5><span class="feature-icon">💰</span>ShopeePay</h5>
+                    <p style="text-indent: 0; font-size: 0.95em;">Dompet digital terintegrasi untuk pembayaran di Shopee dan merchant lain. Cashback dan promo eksklusif.</p>
+                </div>
+                <div class="feature-card">
+                    <h5><span class="feature-icon">📦</span>Shopee Express</h5>
+                    <p style="text-indent: 0; font-size: 0.95em;">Layanan logistik sendiri dengan tracking real-time dan coverage luas.</p>
+                </div>
+                <div class="feature-card">
+                    <h5><span class="feature-icon">📺</span>Shopee Live</h5>
+                    <p style="text-indent: 0; font-size: 0.95em;">Live streaming untuk seller show produk dan interact dengan pembeli. Social commerce feature.</p>
+                </div>
+                <div class="feature-card">
+                    <h5><span class="feature-icon">🎮</span>Shopee Games</h5>
+                    <p style="text-indent: 0; font-size: 0.95em;">Mini games untuk earn coins yang bisa ditukar diskon. Gamification untuk increase engagement.</p>
+                </div>
+                <div class="feature-card">
+                    <h5><span class="feature-icon">💳</span>Shopee PayLater</h5>
+                    <p style="text-indent: 0; font-size: 0.95em;">Buy now pay later service. Installment options untuk pembelian tertentu.</p>
+                </div>
+            </div>
+            
+            <h4>2.1.5 Keunggulan Kompetitif</h4>
+            <p>Shopee memiliki beberapa competitive advantages yang membuatnya unggul:</p>
+            
+            <ul>
+                <li><strong>Mobile-First Approach:</strong> Aplikasi yang sangat user-friendly dengan UI/UX yang intuitif. Optimized untuk mobile users yang dominan di Indonesia</li>
+                <li><strong>Free Shipping:</strong> Program gratis ongkir yang sangat agresif menjadi daya tarik utama konsumen</li>
+                <li><strong>Gamification:</strong> Shopee Games, daily check-in, dan berbagai interactive features membuat berbelanja lebih fun dan engaging</li>
+                <li><strong>Social Commerce:</strong> Shopee Live memungkinkan seller untuk interact langsung dengan pembeli, meningkatkan conversion rate</li>
+                <li><strong>Local Understanding:</strong> Pemahaman mendalam tentang pasar Indonesia dengan campaign dan promo yang sesuai dengan kultur lokal (Ramadan Sale, Harbolnas, 12.12)</li>
+                <li><strong>Integrated Ecosystem:</strong> Dari marketplace, payment, logistics, hingga financial services semua terintegrasi dengan seamless</li>
+                <li><strong>Aggressive Marketing:</strong> Budget marketing yang sangat besar dengan celebrity endorsers dan campaign 360 degree</li>
+            </ul>
+            
+            <div class="page-break"></div>
+            
+            <h3>2.2 Strategi Pemasaran Digital</h3>
+            <p>Strategi pemasaran Shopee dikenal sangat agresif dan inovatif. Dengan budget marketing yang mencapai ratusan juta dollar per tahun, Shopee berhasil membangun brand awareness yang sangat kuat dan customer acquisition yang masif.</p>
+            
+            <h4>2.2.1 Celebrity Endorsement dan Brand Ambassador</h4>
+            <p>Shopee terkenal dengan strategi celebrity endorsement yang massive:</p>
+            
+            <ul>
+                <li><strong>International Celebrities:</strong> Shopee pernah menggunakan celebrity international seperti Cristiano Ronaldo, Blackpink, dan brand ambassador besar lainnya untuk regional campaign. Investment yang besar ini memberikan brand visibility yang luar biasa</li>
+                <li><strong>Local Celebrities:</strong> Di Indonesia, Shopee menggunakan celebrity lokal populer seperti artis, influencer, dan public figures untuk campaign yang lebih targeted. Celebrity endorser dipilih berdasarkan audience match dengan target market Shopee</li>
+                <li><strong>Integrated Campaign:</strong> Setiap celebrity endorsement terintegrasi dengan TV commercial, digital ads, social media activation, dan in-app campaign untuk maximize reach dan impact</li>
+            </ul>
+            
+            <h4>2.2.2 Mass Media Advertising</h4>
+            <p>
